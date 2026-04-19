@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>비즈니스 랜딩페이지 에이전시 | 매출 올리는 랜딩페이지 제작</title>
+<style>
+  :root {
+    --blue: #0A2463;
+    --gold: #E8C547;
+    --white: #ffffff;
+    --light: #f8f9ff;
+    --gray: #666;
+    --dark: #111;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size:17px; color:var(--dark); background:#fff; line-height:1.7; }
+
+  /* STICKY TOP BANNER */
+  .top-banner {
+    background: var(--gold);
+    color: var(--blue);
+    text-align:center;
+    padding: 10px 20px;
+    font-weight:700;
+    font-size:14px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    letter-spacing:0.3px;
+  }
+  .top-banner span { color: #c0392b; }
+
+  /* STICKY CTA */
+  .sticky-cta {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    z-index:999;
+    background: var(--gold);
+    color: var(--blue);
+    padding: 14px 22px;
+    border-radius: 50px;
+    font-weight:800;
+    font-size:15px;
+    text-decoration:none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    transition: transform 0.2s;
+    cursor:pointer;
+    border:none;
+  }
+  .sticky-cta:hover { transform: scale(1.05); }
+
+  /* SECTIONS */
+  section { padding: 70px 20px; }
+  .container { max-width: 820px; margin: 0 auto; }
+
+  /* STEP 1 - CALLOUT */
+  .callout {
+    background: var(--blue);
+    color: var(--gold);
+    text-align:center;
+    padding: 30px 20px;
+    font-size:18px;
+    font-weight:900;
+    letter-spacing:1px;
+  }
+
+  /* STEP 2 - HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--blue) 0%, #102d7a 100%);
+    color: #fff;
+    text-align:center;
+    padding: 90px 20px 70px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight:900;
+    line-height:1.25;
+    color:#fff;
+    margin-bottom:20px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero .subhead {
+    font-size:18px;
+    color: rgba(255,255,255,0.85);
+    max-width:620px;
+    margin: 0 auto 36px;
+  }
+  .btn-main {
+    display:inline-block;
+    background: var(--gold);
+    color: var(--blue);
+    font-size:18px;
+    font-weight:900;
+    padding: 18px 44px;
+    border-radius:6px;
+    text-decoration:none;
+    letter-spacing:0.5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor:pointer;
+    border:none;
+  }
+  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(232,197,71,0.45); }
+  .btn-sub { display:block; margin-top:12px; color: rgba(255,255,255,0.55); font-size:13px; }
+
+  /* STEP 3 - INTRIGUE */
+  .intrigue { background: var(--light); }
+  .intrigue h2 { font-size:26px; font-weight:800; color:var(--blue); margin-bottom:28px; text-align:center; }
+  .intrigue ul { list-style:none; max-width:680px; margin:0 auto; }
+  .intrigue ul li {
+    padding: 14px 18px 14px 48px;
+    margin-bottom:12px;
+    background:#fff;
+    border-left: 4px solid var(--gold);
+    border-radius:6px;
+    font-size:16px;
+    position:relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .intrigue ul li::before { content:"🔍"; position:absolute; left:12px; top:13px; }
+
+  /* STEP 4 - PROBLEM */
+  .problem { background:#fff; }
+  .problem h2 { font-size:28px; font-weight:800; color:#c0392b; text-align:center; margin-bottom:30px; }
+  .pain-card {
+    background: #fff5f5;
+    border: 1.5px solid #f5c6cb;
+    border-radius:10px;
+    padding: 22px 28px;
+    margin-bottom:14px;
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+  }
+  .pain-card .icon { font-size:26px; flex-shrink:0; }
+  .pain-card p { font-size:16px; color:#333; line-height:1.65; }
+  .pain-card strong { color:#c0392b; }
+
+  /* STEP 5 - SOLUTION */
+  .solution { background: var(--blue); color:#fff; text-align:center; }
+  .solution h2 { font-size:30px; font-weight:900; color:var(--gold); margin-bottom:20px; }
+  .solution p { font-size:17px; color:rgba(255,255,255,0.88); max-width:640px; margin:0 auto 24px; }
+  .ba-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:640px; margin:32px auto 0; text-align:left; }
+  .ba-box { background:rgba(255,255,255,0.08); border-radius:10px; padding:22px 24px; }
+  .ba-box h4 { font-size:14px; font-weight:700; margin-bottom:10px; }
+  .ba-box.before h4 { color:#ff8a80; }
+  .ba-box.after h4 { color:var(--gold); }
+  .ba-box ul { list-style:none; }
+  .ba-box ul li { font-size:15px; padding:4px 0; color:rgba(255,255,255,0.8); }
+  .ba-box.before ul li::before { content:"✗ "; color:#ff8a80; }
+  .ba-box.after ul li::before { content:"✓ "; color:var(--gold); }
+
+  /* STEP 6 - CREDENTIALS */
+  .credentials { background: var(--light); text-align:center; }
+  .credentials h2 { font-size:26px; font-weight:800; color:var(--blue); margin-bottom:30px; }
+  .cred-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:18px; max-width:720px; margin:0 auto; }
+  .cred-item { background:#fff; border-radius:10px; padding:22px 18px; box-shadow:0 2px 10px rgba(0,0,0,0.07); }
+  .cred-item .num { font-size:34px; font-weight:900; color:var(--blue); }
+  .cred-item p { font-size:14px; color:var(--gray); margin-top:4px; }
+
+  /* STEP 7 - BENEFITS */
+  .benefits { background:#fff; }
+  .benefits h2 { font-size:28px; font-weight:800; color:var(--blue); text-align:center; margin-bottom:32px; }
+  .benefit-list { list-style:none; max-width:700px; margin:0 auto; }
+  .benefit-list li {
+    padding: 16px 20px 16px 56px;
+    margin-bottom:14px;
+    border-radius:8px;
+    background: var(--light);
+    position:relative;
+    font-size:16px;
+    line-height:1.6;
+  }
+  .benefit-list li::before { content:"✓"; position:absolute; left:18px; top:15px; color:var(--blue); font-weight:900; font-size:20px; }
+  .benefit-list li strong { color:var(--blue); }
+
+  /* STEP 8 - SOCIAL PROOF */
+  .social-proof { background: var(--light); }
+  .social-proof h2 { font-size:26px; font-weight:800; color:var(--blue); text-align:center; margin-bottom:32px; }
+  .review-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; max-width:820px; margin:0 auto; }
+  .review-card {
+    background:#fff;
+    border-radius:12px;
+    padding:26px 24px;
+    box-shadow:0 3px 14px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--gold);
+  }
+  .stars { color:var(--gold); font-size:18px; margin-bottom:10px; }
+  .review-card p { font-size:15px; color:#444; line-height:1.7; margin-bottom:16px; }
+  .reviewer { font-size:14px; font-weight:700; color:var(--blue); }
+  .reviewer span { font-weight:400; color:var(--gray); }
+  .stat-row { display:flex; justify-content:center; gap:40px; flex-wrap:wrap; margin-top:40px; }
+  .stat-item { text-align:center; }
+  .stat-item .big { font-size:40px; font-weight:900; color:var(--blue); }
+  .stat-item p { font-size:14px; color:var(--gray); }
+
+  /* STEP 9 - GODFATHER OFFER */
+  .offer { background: var(--blue); color:#fff; text-align:center; }
+  .offer h2 { font-size:30px; font-weight:900; color:var(--gold); margin-bottom:14px; }
+  .offer-box {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid var(--gold);
+    border-radius:14px;
+    padding:36px 32px;
+    max-width:640px;
+    margin:0 auto;
+  }
+  .offer-box h3 { font-size:22px; font-weight:900; color:#fff; margin-bottom:12px; }
+  .offer-box p { font-size:16px; color:rgba(255,255,255,0.8); }
+
+  /* STEP 10 - BONUSES */
+  .bonuses { background:#fff; }
+  .bonuses h2 { font-size:26px; font-weight:800; color:var(--blue); text-align:center; margin-bottom:30px; }
+  .bonus-card {
+    display:flex; align-items:flex-start; gap:18px;
+    background:var(--light);
+    border-radius:10px;
+    padding:20px 24px;
+    margin-bottom:14px;
+    max-width:700px;
+    margin-left:auto; margin-right:auto;
+    position:relative;
+    overflow:hidden;
+  }
+  .bonus-card::after {
+    content:"FREE";
+    position:absolute; right:-22px; top:16px;
+    background:var(--gold); color:var(--blue);
+    font-size:11px; font-weight:900;
+    padding:4px 30px; transform:rotate(45deg);
+    letter-spacing:1px;
+  }
+  .bonus-icon { font-size:32px; flex-shrink:0; }
+  .bonus-info h4 { font-size:17px; font-weight:800; color:var(--blue); margin-bottom:4px; }
+  .bonus-info .orig { font-size:13px; color:var(--gray); text-decoration:line-through; }
+  .bonus-info p { font-size:15px; color:#444; margin-top:4px; }
+
+  /* STEP 11 - VALUE STACK */
+  .value-stack { background:var(--blue); color:#fff; }
+  .value-stack h2 { font-size:26px; font-weight:800; color:var(--gold); text-align:center; margin-bottom:28px; }
+  .value-table { max-width:640px; margin:0 auto; border-collapse:collapse; width:100%; }
+  .value-table th { background:rgba(255,255,255,0.1); padding:14px 18px; text-align:left; font-size:15px; }
+  .value-table td { padding:14px 18px; border-bottom:1px solid rgba(255,255,255,0.1); font-size:15px; }
+  .value-table td:last-child { color:var(--gold); font-weight:700; text-align:right; }
+  .value-table .total-row td { background:rgba(232,197,71,0.15); font-weight:900; font-size:17px; }
+  .value-table .total-row td:last-child { font-size:20px; }
+
+  /* STEP 12 - PRICE */
+  .price-section { background:#fff; text-align:center; }
+  .price-section h2 { font-size:26px; font-weight:800; color:var(--blue); margin-bottom:20px; }
+  .price-box {
+    background: var(--light);
+    border: 3px solid var(--blue);
+    border-radius:16px;
+    padding:40px 32px;
+    max-width:520px;
+    margin:0 auto;
+  }
+  .price-old { font-size:20px; color:var(--gray); text-decoration:line-through; margin-bottom:6px; }
+  .price-new { font-size:58px; font-weight:900; color:var(--blue); line-height:1.1; }
+  .price-new span { font-size:24px; }
+  .price-save { background:var(--gold); color:var(--blue); font-weight:800; padding:6px 18px; border-radius:20px; font-size:15px; display:inline-block; margin:12px 0 18px; }
+  .price-note { font-size:14px; color:var(--gray); }
+
+  /* STEP 13 - SCARCITY */
+  .scarcity { background: #fff5e0; border-top:3px solid var(--gold); border-bottom:3px solid var(--gold); text-align:center; padding:50px 20px; }
+  .scarcity h2 { font-size:26px; font-weight:900; color:#c0392b; margin-bottom:16px; }
+  .scarcity p { font-size:17px; color:#555; margin-bottom:28px; }
+  .slots { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
+  .slot { width:48px; height:48px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; }
+  .slot.taken { background:#ddd; color:#aaa; text-decoration:line-through; }
+  .slot.open { background:var(--blue); color:#fff; }
+  .countdown { font-size:14px; color:var(--gray); }
+  #timer { font-size:32px; font-weight:900; color:var(--blue); display:block; margin-top:8px; }
+
+  /* STEP 14 - GUARANTEE */
+  .guarantee { background:#fff; text-align:center; }
+  .guarantee h2 { font-size:26px; font-weight:800; color:var(--blue); margin-bottom:24px; }
+  .guarantee-box {
+    border: 3px solid var(--blue);
+    border-radius:16px;
+    padding:36px 32px;
+    max-width:560px;
+    margin:0 auto;
+    position:relative;
+  }
+  .badge { font-size:64px; display:block; margin-bottom:14px; }
+  .guarantee-box h3 { font-size:22px; font-weight:900; color:var(--blue); margin-bottom:12px; }
+  .guarantee-box p { font-size:16px; color:#444; line-height:1.7; }
+
+  /* STEP 15 - CTA */
+  .cta-section { background: var(--blue); text-align:center; padding:80px 20px; }
+  .cta-section h2 { font-size:30px; font-weight:900; color:#fff; margin-bottom:12px; }
+  .cta-section p { font-size:17px; color:rgba(255,255,255,0.8); margin-bottom:32px; }
+  .cta-note { font-size:13px; color:rgba(255,255,255,0.5); margin-top:14px; }
+
+  /* STEP 16 - WARNING */
+  .warning { background:#c0392b; color:#fff; text-align:center; padding:40px 20px; }
+  .warning p { font-size:17px; line-height:1.8; max-width:640px; margin:0 auto; }
+  .warning strong { font-size:20px; display:block; margin-bottom:8px; }
+
+  /* STEP 17 - PS */
+  .ps-section { background:var(--light); padding:50px 20px; }
+  .ps-box {
+    max-width:700px;
+    margin:0 auto;
+    background:#fff;
+    border-left: 6px solid var(--gold);
+    border-radius:0 12px 12px 0;
+    padding:28px 32px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+  }
+  .ps-box h3 { font-size:18px; font-weight:900; color:var(--blue); margin-bottom:12px; }
+  .ps-box p { font-size:16px; color:#444; line-height:1.75; }
+  .ps-box a { color:var(--blue); font-weight:700; text-decoration:underline; }
+
+  /* FOOTER */
+  footer { background:#0a0a0a; color:#888; text-align:center; padding:24px 20px; font-size:13px; }
+
+  /* IN-PAGE LEAD FORM */
+  .lead-section { background: var(--light); padding: 70px 20px; }
+  .lead-wrap { background:#fff; border:3px solid var(--blue); border-radius:16px; padding:32px 28px; max-width:560px; margin:0 auto; }
+  .lead-wrap h2 { font-size:24px; font-weight:900; color:var(--blue); margin-bottom:8px; text-align:center; }
+  .lead-wrap .lead-desc { text-align:center; color:var(--gray); margin-bottom:20px; font-size:15px; }
+  .lead-wrap form { display:grid; gap:12px; margin-top:16px; }
+  .lead-wrap input, .lead-wrap textarea { width:100%; border:1px solid #ccc; border-radius:8px; padding:12px 14px; font-size:15px; font-family:inherit; }
+  #form-status { min-height:22px; margin-top:10px; font-weight:700; font-size:14px; text-align:center; color:var(--blue); }
+  .hero .btn-kakao { margin-top:12px; background:#fff; color:var(--blue); }
+  .hero .btn-kakao:hover { box-shadow: 0 6px 24px rgba(255,255,255,0.35); }
+
+  /* ANIMATIONS */
+  .fade-in { opacity:0; transform:translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .ba-grid { grid-template-columns:1fr; }
+    .price-new { font-size:42px; }
+    .btn-main { font-size:16px; padding:16px 28px; }
+    section { padding:50px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP STICKY BANNER -->
+<div class="top-banner">
+  ⏰ 이번 달 랜딩페이지 제작 — 오직 <span>5개 비즈니스</span>만 한정 수주 중 &nbsp;|&nbsp; 잔여 슬롯: <span id="slots-left">3자리</span>
+</div>
+
+<!-- STICKY CTA BUTTON -->
+<a href="#lead-form" class="sticky-cta">🚀 무료 견적 예약하기</a>
+
+<!-- ===================== STEP 1: CALLOUT ===================== -->
+<div class="callout fade-in">
+  ATTENTION, 온라인 쇼핑몰 사장님 & 매출 정체 중인 모든 비즈니스 오너!
+</div>
+
+<!-- ===================== STEP 2: HERO HEADLINE ===================== -->
+<section class="hero">
+  <div class="container">
+    <h1 class="fade-in">광고비만 쏟아붓는데 매출이 안 오른다면,<br><span>문제는 광고가 아니라 페이지입니다.</span></h1>
+    <p class="subhead fade-in">단 7일 안에 — 방문자를 실제 구매자로 전환시키는<br>고전환율 랜딩페이지를 받아보세요.</p>
+    <a href="#lead-form" class="btn-main fade-in">지금 무료 견적 예약하기 →</a>
+    <a href="https://open.kakao.com/o/sgcUrfqi" target="_blank" rel="noopener noreferrer" class="btn-main fade-in btn-kakao">카카오톡 상담하기</a>
+    <span class="btn-sub">아래 양식 작성 시 24시간 내 연락드립니다 · 비용 없음</span>
+  </div>
+</section>
+
+<!-- ===================== STEP 3: INTRIGUE ===================== -->
+<section class="intrigue">
+  <div class="container">
+    <h2 class="fade-in">대부분의 쇼핑몰 사장님들이 절대 모르는 진실</h2>
+    <ul>
+      <li class="fade-in">광고 예산을 2배 늘려도 매출이 그대로인 진짜 이유 (힌트: 랜딩페이지)</li>
+      <li class="fade-in">방문자 100명 중 97명이 아무것도 안 사고 그냥 나가버리는 숨겨진 원인</li>
+      <li class="fade-in">디자인보다 10배 중요한 "단 한 줄의 카피"가 전환율을 결정하는 방법</li>
+      <li class="fade-in">잘 만든 랜딩페이지 1개가 SNS 광고 6개월치 효과를 내는 이유</li>
+      <li class="fade-in">월 매출 500만 원짜리 쇼핑몰이 페이지 하나 교체 후 달라진 것</li>
+      <li class="fade-in">경쟁사가 같은 광고비로 더 많이 파는 숨겨진 비밀</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== STEP 4: PROBLEM ===================== -->
+<section class="problem">
+  <div class="container">
+    <h2 class="fade-in">혹시 이런 상황 겪고 계시지 않나요?</h2>
+    <div class="pain-card fade-in"><div class="icon">😤</div><p><strong>SNS 광고에 매달 수십만 원</strong>을 쓰는데 클릭은 들어오는데 구매는 없다. 도대체 어디서 새는 건지 모르겠다.</p></div>
+    <div class="pain-card fade-in"><div class="icon">😩</div><p>사이트가 <strong>허술하거나 없어서</strong> 고객이 "이거 믿을 수 있나?"라고 생각하고 그냥 닫아버린다.</p></div>
+    <div class="pain-card fade-in"><div class="icon">📉</div><p>인스타·카카오 채널로만 운영 중인데, <strong>내 공간, 내 페이지가 없어서</strong> 플랫폼에 끌려다니는 느낌이다.</p></div>
+    <div class="pain-card fade-in"><div class="icon">💸</div><p>지금도 충분히 좋은 제품인데 — <strong>전달이 안 돼서</strong> 고객이 가치를 못 느끼고 떠나간다.</p></div>
+    <div class="pain-card fade-in"><div class="icon">😔</div><p>직접 만들어 보려 했지만 <strong>디자인, 카피, 개발 모두 벽</strong>처럼 느껴진다. 시간도 없고 어디서 시작해야 할지 모르겠다.</p></div>
+  </div>
+</section>
+
+<!-- ===================== STEP 5: SOLUTION ===================== -->
+<section class="solution">
+  <div class="container">
+    <h2 class="fade-in">하지만, 방법이 있습니다.</h2>
+    <p class="fade-in">전환율 최적화(CRO) 전략과 다이렉트 리스폰스 카피라이팅이 결합된 랜딩페이지 하나가<br>지금 새고 있는 매출을 막아드립니다.</p>
+    <div class="ba-grid fade-in">
+      <div class="ba-box before">
+        <h4>🔴 지금 이 순간 (Before)</h4>
+        <ul>
+          <li>광고비만 나가는 구조</li>
+          <li>방문자가 그냥 이탈</li>
+          <li>신뢰감 없는 페이지</li>
+          <li>매출 정체 & 성장 없음</li>
+        </ul>
+      </div>
+      <div class="ba-box after">
+        <h4>🟡 랜딩페이지 이후 (After)</h4>
+        <ul>
+          <li>광고 1원이 3원이 되는 구조</li>
+          <li>방문자 → 구매자로 전환</li>
+          <li>전문가처럼 보이는 첫인상</li>
+          <li>자동화된 매출 시스템 완성</li>
+        </ul>
+      </div>
+    </div>
+    <br><br>
+    <a href="#lead-form" class="btn-main fade-in">지금 바로 무료 견적 예약하기 →</a>
+  </div>
+</section>
+
+<!-- ===================== STEP 6: CREDENTIALS ===================== -->
+<section class="credentials">
+  <div class="container">
+    <h2 class="fade-in">숫자로 증명합니다</h2>
+    <div class="cred-grid">
+      <div class="cred-item fade-in"><div class="num">50+</div><p>직접 제작한 랜딩페이지 수</p></div>
+      <div class="cred-item fade-in"><div class="num">평균 3.2×</div><p>전환율 상승 비율</p></div>
+      <div class="cred-item fade-in"><div class="num">7일</div><p>평균 납기 보장</p></div>
+      <div class="cred-item fade-in"><div class="num">100%</div><p>30일 환불 보증 이행률</p></div>
+    </div>
+    <p style="text-align:center; margin-top:28px; font-size:15px; color:var(--gray);" class="fade-in">
+      CRO(전환율 최적화) 전문 과정 이수 · 다이렉트 리스폰스 카피라이팅 전략 적용 · 국내외 쇼핑몰 실전 운영 경험 보유
+    </p>
+  </div>
+</section>
+
+<!-- ===================== STEP 7: BENEFITS ===================== -->
+<section class="benefits">
+  <div class="container">
+    <h2 class="fade-in">랜딩페이지 하나로 이것을 경험하게 됩니다</h2>
+    <ul class="benefit-list">
+      <li class="fade-in"><strong>광고비 낭비 제로</strong> — 클릭 한 번이 실제 매출로 연결되는 페이지 구조 완성</li>
+      <li class="fade-in"><strong>처음 보는 고객도 3초 안에 신뢰</strong> — 전문가처럼 보이는 첫인상 디자인 & 카피</li>
+      <li class="fade-in"><strong>24시간 영업하는 세일즈맨</strong> — 자는 동안에도 고객이 스스로 결정하게 만드는 심리 카피</li>
+      <li class="fade-in"><strong>모바일 완벽 대응</strong> — 스마트폰에서도 끊김 없이 아름다운 반응형 디자인</li>
+      <li class="fade-in"><strong>경쟁사와 완전히 차별화</strong> — 동네 쇼핑몰에서 프리미엄 브랜드로 포지셔닝</li>
+      <li class="fade-in"><strong>검색 & 광고 모두에 최적화</strong> — SEO 기본 설정 + 광고 랜딩페이지로도 즉시 사용 가능</li>
+      <li class="fade-in"><strong>번거로운 수정 없이 바로 사용</strong> — 납품 후 즉시 배포 가능한 완성형 제공</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== STEP 8: SOCIAL PROOF ===================== -->
+<section class="social-proof">
+  <div class="container">
+    <h2 class="fade-in">실제 고객들의 이야기</h2>
+    <div class="review-grid">
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"인스타 광고는 계속 돌리고 있었는데 전환이 없었어요. 랜딩페이지 바꾼 뒤 첫 주에 주문이 11건이나 들어왔습니다. 진짜 신기했어요."</p>
+        <div class="reviewer">김민서 <span>— 수제 캔들 쇼핑몰 운영</span></div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"디자인도 예쁘고 글이 제 고객한테 딱 맞게 쓰여 있어서 놀랐어요. 직접 만든 것보다 100배는 나아요. 빠르게 납품해줘서 바로 써먹었습니다."</p>
+        <div class="reviewer">박지훈 <span>— 홈트레이닝 기구 판매</span></div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"견적 폼 작성하고 바로 연락 왔고 5일 만에 완성됐어요. 제가 요청한 내용이 다 반영돼 있었고, 반응형이라 모바일에서도 완벽합니다."</p>
+        <div class="reviewer">이서연 <span>— 프리랜서 코칭 서비스</span></div>
+      </div>
+    </div>
+    <div class="stat-row fade-in">
+      <div class="stat-item"><div class="big">3.2×</div><p>평균 전환율 향상</p></div>
+      <div class="stat-item"><div class="big">7일</div><p>평균 납기</p></div>
+      <div class="stat-item"><div class="big">98%</div><p>고객 만족도</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STEP 9: GODFATHER OFFER ===================== -->
+<section class="offer">
+  <div class="container">
+    <h2 class="fade-in">이 조건, 거절할 수 있겠습니까?</h2>
+    <p style="color:rgba(255,255,255,0.75); margin-bottom:28px;" class="fade-in">고전환율 랜딩페이지 1개 — 단 50만원에 전부 드립니다.</p>
+    <div class="offer-box fade-in">
+      <h3>💼 비즈니스 랜딩페이지 풀패키지</h3>
+      <p>CRO 전략 적용 · 다이렉트 리스폰스 카피 · 모바일 완전 반응형 · 커스텀 도메인 연결 · 즉시 배포 가능 — 단 50만원</p>
+      <br>
+      <a href="#lead-form" class="btn-main" style="margin-top:8px;">지금 무료 견적 예약하기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STEP 10: BONUSES ===================== -->
+<section class="bonuses">
+  <div class="container">
+    <h2 class="fade-in">🎁 오늘 신청하시면 이 보너스까지 전부 드립니다</h2>
+    <div class="bonus-card fade-in">
+      <div class="bonus-icon">🌐</div>
+      <div class="bonus-info">
+        <h4>보너스 1 — 커스텀 도메인 설정</h4>
+        <div class="orig">정상가 100,000원</div>
+        <p>나만의 전문 도메인 연결 설정 전체 대행. 브랜드 신뢰도를 즉시 높여드립니다.</p>
+      </div>
+    </div>
+    <div class="bonus-card fade-in">
+      <div class="bonus-icon">✍️</div>
+      <div class="bonus-info">
+        <h4>보너스 2 — 고객 즉시 유입 카피라이팅</h4>
+        <div class="orig">정상가 1,000,000원</div>
+        <p>방문자가 스크롤 멈추고 구매버튼 누르게 만드는 다이렉트 리스폰스 카피 전체 작성 포함.</p>
+      </div>
+    </div>
+    <div class="bonus-card fade-in">
+      <div class="bonus-icon">📱</div>
+      <div class="bonus-info">
+        <h4>보너스 3 — 반응형 UX/UI + 올인원 세일즈 페이지 디자인</h4>
+        <div class="orig">정상가 290,000원</div>
+        <p>모바일·태블릿·데스크탑 완전 최적화 + 마케팅 심리 설계가 녹아든 올인원 디자인.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STEP 11: VALUE STACK ===================== -->
+<section class="value-stack">
+  <div class="container">
+    <h2 class="fade-in">당신이 오늘 받는 것들의 실제 가치</h2>
+    <table class="value-table fade-in">
+      <thead>
+        <tr><th>구성 항목</th><th style="text-align:right;">시장 가치</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>✓ 비즈니스 랜딩페이지 제작 (메인 오퍼)</td><td>500,000원</td></tr>
+        <tr><td>✓ 보너스1: 커스텀 도메인 설정</td><td>100,000원</td></tr>
+        <tr><td>✓ 보너스2: 고객 즉시 유입 카피라이팅</td><td>1,000,000원</td></tr>
+        <tr><td>✓ 보너스3: 반응형 UX/UI + 올인원 디자인</td><td>290,000원</td></tr>
+        <tr class="total-row"><td>📦 총 패키지 가치</td><td>1,890,000원</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== STEP 12: PRICE ===================== -->
+<section class="price-section">
+  <div class="container" style="text-align:center;">
+    <h2 class="fade-in">오늘 당신이 실제로 지불할 금액</h2>
+    <p style="color:var(--gray); margin-bottom:24px;" class="fade-in">위 190만 원 상당의 전체 패키지를, 이번 달 한정으로</p>
+    <div class="price-box fade-in">
+      <div class="price-old">시장가 1,890,000원</div>
+      <div class="price-new"><span>₩</span>500,000</div>
+      <div class="price-save">73% 절감 — 오늘만 이 가격</div>
+      <p class="price-note">VAT 포함 · 추가 비용 없음 · 30일 전액 환불 보증 적용</p>
+      <br>
+      <a href="#lead-form" class="btn-main">무료 견적 예약하기 — 지금 바로 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STEP 13: SCARCITY ===================== -->
+<section class="scarcity">
+  <div class="container">
+    <h2 class="fade-in">⚠️ 이번 달 수주 마감 임박</h2>
+    <p class="fade-in">품질 유지를 위해 이번 달은 <strong>단 5개 비즈니스만</strong> 직접 제작합니다.<br>이미 2자리가 확정되었습니다. 잔여 슬롯: <strong style="color:#c0392b;">3자리</strong></p>
+    <div class="slots fade-in">
+      <div class="slot taken">1</div>
+      <div class="slot taken">2</div>
+      <div class="slot open">3</div>
+      <div class="slot open">4</div>
+      <div class="slot open">5</div>
+    </div>
+    <div class="countdown">
+      <p>이번 달 마감까지 남은 시간</p>
+      <span id="timer">--:--:--</span>
+    </div>
+    <br>
+    <a href="#lead-form" class="btn-main fade-in">지금 내 자리 확보하기 →</a>
+  </div>
+</section>
+
+<!-- ===================== STEP 14: GUARANTEE ===================== -->
+<section class="guarantee">
+  <div class="container">
+    <h2 class="fade-in">리스크는 저희가 집니다</h2>
+    <div class="guarantee-box fade-in">
+      <span class="badge">🛡️</span>
+      <h3>30일 전액 환불 보증</h3>
+      <p>랜딩페이지를 납품받고 30일 이내에, 어떤 이유로든 만족스럽지 않으시다면 <strong>단 한 마디면</strong> 전액을 돌려드립니다. 복잡한 절차 없습니다. 이유도 묻지 않습니다.</p>
+      <br>
+      <p style="font-size:14px; color:var(--gray);">이 개런티가 가능한 이유 — 저희는 결과에 자신 있기 때문입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STEP 15: CTA ===================== -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="fade-in">지금 바로 무료 견적을 예약하세요</h2>
+    <p class="fade-in">버튼 클릭 → 간단 양식 작성 → 24시간 내 맞춤 견적서 발송<br>비용 없음 · 부담 없음 · 의무 없음</p>
+    <a href="#lead-form" class="btn-main fade-in" style="font-size:20px; padding:20px 52px;">🚀 무료 견적 예약하기 — 오늘 자리 확보</a>
+    <p class="cta-note fade-in">페이지 하단 견적 양식으로 이동합니다 · 개인정보는 견적 목적으로만 사용됩니다</p>
+  </div>
+</section>
+
+<!-- ===================== STEP 16: WARNING ===================== -->
+<div class="warning fade-in">
+  <div class="container">
+    <p>
+      <strong>⚠️ 지금 닫으면, 오늘과 똑같은 내일이 반복됩니다.</strong>
+      광고비는 계속 나가고, 방문자는 계속 이탈하고, 매출은 계속 제자리입니다. 이번 달 잔여 슬롯 3자리 — 마감 후엔 다음 달을 기다려야 합니다.
+    </p>
+  </div>
+</div>
+
+<!-- ===================== STEP 17: P.S. CLOSE ===================== -->
+<section class="ps-section">
+  <div class="container">
+    <div class="ps-box fade-in">
+      <h3>📝 P.S. 마지막으로 한 가지만 말씀드릴게요.</h3>
+      <p>
+        지금 이 순간에도 광고비는 나가고 있습니다. 차이는 단 하나 — <strong>클릭이 매출로 연결되는 페이지가 있느냐, 없느냐</strong>입니다. 오늘 50만 원짜리 랜딩페이지 패키지(시장가 189만 원 상당)로 그 차이를 만드세요. 이번 달 잔여 슬롯은 단 3자리입니다. 30일 전액 환불 보증이 적용되니 잃을 것은 없습니다.
+        <br><br>
+        <a href="#lead-form">→ 지금 바로 무료 견적 예약하기</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD FORM (기존 /api/lead 연동) -->
+<section id="lead-form" class="lead-section">
+  <div class="container">
+    <div class="lead-wrap fade-in">
+      <h2>무료 견적 신청</h2>
+      <p class="lead-desc">아래 정보를 남기시면 24시간 내 연락드립니다.</p>
+      <form id="quote-form">
+        <input type="text" name="name" placeholder="이름" required />
+        <input type="text" name="phone" placeholder="연락처" required />
+        <input type="text" name="business" placeholder="업종/서비스" required />
+        <textarea name="message" rows="4" placeholder="요청사항"></textarea>
+        <button type="submit" class="btn-main" style="text-align:center; border:none; width:100%;">견적 요청 보내기</button>
+      </form>
+      <p id="form-status"></p>
+      <p class="lead-desc" style="margin-bottom:0;"><a href="https://open.kakao.com/o/sgcUrfqi" target="_blank" rel="noopener noreferrer" style="color:var(--blue); font-weight:700;">카카오톡으로 빠른 상담</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Business Landing Page Agency · 개인정보처리방침 · 환불정책<br>
+  <small>본 페이지의 후기는 실제 고객 사례를 기반으로 작성되었습니다.</small>
+</footer>
+
+<script>
+// ── SCROLL FADE-IN ──
+const faders = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+faders.forEach(f => observer.observe(f));
+
+// ── COUNTDOWN TIMER (to end of month) ──
+function updateTimer() {
+  const now = new Date();
+  const end = new Date(now.getFullYear(), now.getMonth()+1, 1, 0, 0, 0);
+  const diff = end - now;
+  if(diff <= 0) { document.getElementById('timer').textContent = '마감되었습니다'; return; }
+  const h = Math.floor(diff/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('timer').textContent =
+    String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+updateTimer();
+setInterval(updateTimer, 1000);
+
+// ── LEAD FORM → /api/lead ──
+const form = document.getElementById('quote-form');
+const statusEl = document.getElementById('form-status');
+if (form && statusEl) {
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    statusEl.textContent = '전송 중...';
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || '요청 실패');
+      statusEl.textContent = '신청이 완료되었습니다. 곧 연락드리겠습니다.';
+      form.reset();
+    } catch (error) {
+      statusEl.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해주세요.';
+    }
+  });
+}
+</script>
+
+<!--
+====================================================================
+📋 수정 가이드 (각 섹션별 수정 포인트)
+====================================================================
+
+[STEP 1] .callout → 타겟 직업/상황 문구 수정
+[STEP 2] .hero h1, .subhead → 메인 헤드라인 & 서브 카피 수정
+[STEP 3] .intrigue ul → 불릿 포인트 6개 내용 수정
+[STEP 4] .pain-card → 고통 포인트 추가/삭제/수정
+[STEP 5] .ba-box → Before/After 항목 비즈니스에 맞게 수정
+[STEP 6] .cred-item .num → 실제 숫자/통계로 교체
+[STEP 7] .benefit-list → 혜택 항목 비즈니스 결과 중심으로 수정
+[STEP 8] .review-card → 실제 고객 이름/직업/후기 교체 필수
+[STEP 9] .offer-box → 메인 오퍼 문구 및 가격 수정
+[STEP 10] .bonus-card → 보너스 항목 및 금액 수정
+[STEP 11] .value-table → 각 항목 가치 금액 수정
+[STEP 12] .price-new → 최종 가격 수정 / .price-old → 원가 수정
+[STEP 13] .slots .slot → 예약된 자리 .taken 클래스 수동 조절
+[STEP 14] .guarantee-box → 개런티 조건 및 기간 수정
+[STEP 15] a.btn-main href → #lead-form(페이지 내 견적) 또는 외부 URL로 조정
+[STEP 16] .warning p → 경고 문구 수정
+[STEP 17] .ps-box p → P.S. 요약 문구 수정
+
+🔑 핵심 수정 3가지:
+1. CTA href → 기본값 #lead-form (/api/lead 견적 양식). 외부 폼을 쓰면 해당 URL로 교체
+2. .review-card → 실제 고객 후기로 반드시 교체
+3. .cred-item → 실제 숫자/수상이력으로 교체
+====================================================================
+-->
+
+</body>
+</html>
